@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Courtroom AI
 
-# Run and deploy your AI Studio app
+A Gemini-powered prototype for case preparation.
 
-This contains everything you need to run your app locally.
+## Features
+- Case analysis: strengths, weaknesses, strategy and an estimated success score
+- Legal research with Google Search grounding and source links
+- Mock trial against a judge, opposing counsel or hostile witness, with optional coaching
+- Drafting of openings, motions, memos and more
+- Case list saved in the browser
 
-View your app in AI Studio: https://ai.studio/apps/drive/1zMeYduDmDEzDgWcgL_3rFVjkbShny1Ma
+## Stack
+React 19, TypeScript, Vite, Google Gemini API.
 
-## Run Locally
+## Run locally
+```bash
+npm install
+echo "GEMINI_API_KEY=your-key" > .env.local
+npm run dev   # http://localhost:3000
+```
 
-**Prerequisites:**  Node.js
+## Security warning
+`vite.config.ts` places the API key in the browser bundle. **Do not deploy a build made with a real key.** Move the Gemini calls to a server first.
 
+## Limitations
+- Not legal advice. Verify every citation; AI can invent cases.
+- The success score is a model estimate, not a statistical prediction.
+- Research jurisdictions do not yet include South Africa.
+- Do not enter real client information.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Scaffolded with Google AI Studio.
