@@ -16,11 +16,14 @@ React 19, TypeScript, Vite, Google Gemini API.
 ```bash
 npm install
 echo "GEMINI_API_KEY=your-key" > .env.local
-npm run dev   # http://localhost:3000
+npm run dev:api   # terminal 1, API on :8080
+npm run dev       # terminal 2, http://localhost:3000
 ```
 
-## Security warning
-`vite.config.ts` places the API key in the browser bundle. **Do not deploy a build made with a real key.** Move the Gemini calls to a server first.
+## Deploy
+The Express server holds the key and serves the built app. A `Dockerfile` is included for Cloud Run. Supply `GEMINI_API_KEY` from Secret Manager.
+
+The API has no authentication, only a basic per-IP rate limit. Add auth before sharing it widely.
 
 ## Limitations
 - Not legal advice. Verify every citation; AI can invent cases.

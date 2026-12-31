@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { createMockTrialSession, critiqueArgument } from '../services/geminiService';
 import { Message, TrialPersona } from '../types';
 import { Send, User, RotateCcw, Settings, Play, ShieldAlert, Sparkles, X } from 'lucide-react';
-import { Chat } from '@google/genai';
+import type { MockTrialSession } from '../services/geminiService';
 
 const MockTrial: React.FC = () => {
   const [setupMode, setSetupMode] = useState(true);
@@ -14,7 +14,7 @@ const MockTrial: React.FC = () => {
   const [critique, setCritique] = useState<string | null>(null);
   const [coachMode, setCoachMode] = useState(false);
   
-  const chatSessionRef = useRef<Chat | null>(null);
+  const chatSessionRef = useRef<MockTrialSession | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const startSession = () => {
